@@ -1404,7 +1404,7 @@ body {
     max-width: 420px;
 }
 
-.btn-restart-summary {
+.btn-close-summary {
     width: 100%;
     background: linear-gradient(135deg, var(--accent-purple), #6d28d9);
     color: white;
@@ -1422,13 +1422,13 @@ body {
     border: none;
 }
 
-.btn-restart-summary:hover {
+.btn-close-summary:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
     background: linear-gradient(135deg, #9333ea, #5b21b6);
 }
 
-.btn-restart-summary:active {
+.btn-close-summary:active {
     transform: translateY(0);
 }
 

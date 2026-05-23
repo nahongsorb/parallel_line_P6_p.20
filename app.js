@@ -166,11 +166,11 @@ const QUESTIONS = {
         number: 7,
         image: "images/q7.png",
         statusText: "โจทย์ระดับประยุกต์สามเหลี่ยม",
-        hint: "มีเส้นขนานแนวนอนหนึ่งคู่ตัดด้วยเส้นตรงสองเส้นที่พบกันที่ยอด 65°\n- พิจารณาเส้นซ้าย: มีมุมแหลมด้านล่างคือ 70°. หามุม 4 (มุมแย้ง) และมุม 6 (มุมประชิด)\n- พิจารณาเส้นขวา: มีมุมแหลมด้านล่างคือ 45°. หามุม 2 (มุมแย้ง), มุม 1 (มุมประชิด), มุม 3, และมุม 5 (มุมตรงข้าม/สมนัย)",
+        hint: "มีเส้นขนานแนวนอนหนึ่งคู่ตัดด้วยเส้นตรงสองเส้นที่พบกันที่ยอด 65°\n- พิจารณาเส้นซ้าย: มีมุมแหลมด้านล่างคือ 70°. หามุม 4 (มุมแย้ง), มุม 3 (มุมประชิด), และมุม 6 (มุมตรงข้าม)\n- พิจารณาเส้นขวา: มีมุมแหลมด้านล่างคือ 45°. หามุม 2 (มุมแย้ง), มุม 1 (มุมประชิด), และมุม 5 (มุมตรงข้าม)",
         angles: [
             { id: "q7_a1", label: "1̂", correctAnswer: 135 },
             { id: "q7_a2", label: "2̂", correctAnswer: 45 },
-            { id: "q7_a3", label: "3̂", correctAnswer: 135 },
+            { id: "q7_a3", label: "3̂", correctAnswer: 110 },
             { id: "q7_a4", label: "4̂", correctAnswer: 70 },
             { id: "q7_a5", label: "5̂", correctAnswer: 135 },
             { id: "q7_a6", label: "6̂", correctAnswer: 110 }
@@ -178,13 +178,13 @@ const QUESTIONS = {
         steps: [
             {
                 num: 1,
-                desc: "หามุมสำหรับเส้นตัดซีกซ้าย (อิงจากมุม 70°):\n- มุม 4̂ และมุม 70° เป็นมุมแย้งภายใน (Alternate Interior Angles) ดังนั้น 4̂ = 70°\n- มุม 6̂ เป็นมุมประชิดบนเส้นตรงเดียวกันกับมุม 70° ด้านล่าง ซึ่งต้องรวมกันได้ 180°",
-                calc: "4̂ = 70° | 6̂ = 180° - 70° = 110°"
+                desc: "หามุมสำหรับเส้นตัดซีกซ้าย (อิงจากมุม 70°):\n- มุม 4̂ และมุม 70° เป็นมุมแย้งภายใน (Alternate Interior Angles) ดังนั้น 4̂ = 70°\n- มุม 3̂ เป็นมุมประชิดข้างเดียวกันกับมุม 4̂ บนเส้นตรงขนาน 3̂ = 180° - 70° = 110°\n- มุม 6̂ เป็นมุมบนเส้นตรงเดียวกันกับมุม 70° ด้านล่าง 6̂ = 180° - 70° = 110°",
+                calc: "4̂ = 70° | 3̂ = 110° | 6̂ = 110°"
             },
             {
                 num: 2,
-                desc: "หามุมสำหรับเส้นตัดซีกขวา (อิงจากมุม 45°):\n- มุม 2̂ และมุม 45° เป็นมุมแย้งภายใน ดังนั้น 2̂ = 45°\n- มุม 1̂ และ 3̂ และ 5̂ เป็นมุมขนาดใหญ่ (มุมป้าน) ซึ่งอยู่คนละฝั่งกับมุมแหลม 45° บนเส้นตัดขวา โดยมุมเหล่านี้รวมกับมุมแหลมบนเส้นตรงเดียวกันได้ 180° เสมอ",
-                calc: "2̂ = 45° | 1̂ = 135° | 3̂ = 135° | 5̂ = 135°"
+                desc: "หามุมสำหรับเส้นตัดซีกขวา (อิงจากมุม 45°):\n- มุม 2̂ และมุม 45° เป็นมุมแย้งภายใน ดังนั้น 2̂ = 45°\n- มุม 1̂ เป็นมุมภายในร่วมข้างเดียวกันของเส้นตัด 1̂ = 180° - 45° = 135°\n- มุม 5̂ อยู่บนเส้นตรงเดียวกันกับมุม 45° ด้านล่าง 5̂ = 180° - 45° = 135°",
+                calc: "2̂ = 45° | 1̂ = 135° | 5̂ = 135°"
             }
         ]
     },
@@ -283,7 +283,7 @@ const btnStartQuiz = document.getElementById("btn-start-quiz");
 const displayNicknameEl = document.getElementById("display-nickname");
 const summaryNicknameEl = document.getElementById("summary-nickname");
 const summaryScoreEl = document.getElementById("summary-score");
-const btnRestartSummary = document.getElementById("btn-restart-summary");
+const btnCloseSummary = document.getElementById("btn-close-summary");
 const userBadge = document.getElementById("user-badge");
 
 // Initial Setup
@@ -350,10 +350,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     
-    // Bind Summary Screen Restart Button
-    if (btnRestartSummary) {
-        btnRestartSummary.addEventListener("click", () => {
-            restartQuiz();
+    // Bind Summary Screen Close/Review Button
+    if (btnCloseSummary) {
+        btnCloseSummary.addEventListener("click", () => {
+            if (summaryScreen) summaryScreen.classList.add("hidden");
         });
     }
     
