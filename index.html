@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สื่อการเรียนรู้ปฎิสัมพันธ์: เส้นขนานและมุม</title>
+    <!-- Google Fonts: Kanit for Thai text, Inter for mathematical displays -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Design with Glowing Orbs -->
+    <div class="app-background">
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>GEOMETRY INTERACTIVE</h1>
+                    <p>บทเรียนเรื่องเส้นขนานและมุม (Parallel Lines & Angles)</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge user-badge" id="user-badge" style="display: none;">
+                    <i class="fa-solid fa-user icon-purple"></i>
+                    <span>นักเรียน: <strong id="display-nickname">-</strong></span>
+                </div>
+                <div class="stat-badge progress-badge">
+                    <i class="fa-solid fa-bars-progress icon-blue"></i>
+                    <span>ความคืบหน้า: <strong id="progress-percent">0%</strong></span>
+                </div>
+                <div class="stat-badge score-badge">
+                    <i class="fa-solid fa-trophy icon-gold"></i>
+                    <span>คะแนนสะสม: <strong id="current-score">0</strong> / <span id="total-score">39</span></span>
+                </div>
+                <button type="button" id="btn-header-reset" class="btn btn-header-reset" title="เริ่มแบบฝึกหัดใหม่ทั้งหมด">
+                    <i class="fa-solid fa-rotate-right"></i> เริ่มทำใหม่
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="main-content">
+            <!-- Left Column: Sidebar Navigation & Reference -->
+            <aside class="sidebar-panel">
+                <!-- Navigation Card -->
+                <div class="card nav-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-list-check"></i> รายการโจทย์แบบฝึกหัด</h2>
+                    </div>
+                    <div class="nav-tabs" id="question-tabs">
+                        <button class="nav-tab active" data-q="1">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 1 (2 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="2">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 2 (2 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="3">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 3 (3 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="4">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 4 (5 มุม)</span> <!-- Note: The label in image is '4.' but has 5 angles. We display it as Question 4 -->
+                        </button>
+                        <button class="nav-tab" data-q="5">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 5 (5 มุม)</span> <!-- In image it is 5. We display as Question 5 -->
+                        </button>
+                        <button class="nav-tab" data-q="6">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 6 (5 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="7">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 7 (6 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="8">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 8 (5 มุม)</span>
+                        </button>
+                        <button class="nav-tab" data-q="9">
+                            <span class="tab-status"><i class="fa-regular fa-circle"></i></span>
+                            <span class="tab-label">ข้อที่ 9 (6 มุม)</span>
+                        </button>
+                    </div>
+                    <div class="nav-teacher-panel">
+                        <button type="button" id="btn-teacher-reveal" class="btn btn-teacher">
+                            <i class="fa-solid fa-graduation-cap"></i> เฉลยทั้งหมด (สำหรับผู้สอน)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Cheat Sheet (Theory Card) -->
+                <div class="card theory-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-lightbulb text-yellow"></i> ทบทวนทฤษฎีบทเส้นขนาน</h2>
+                    </div>
+                    <div class="theory-list">
+                        <div class="theory-item">
+                            <div class="theory-title">
+                                <span class="theory-badge badge-z">Z</span>
+                                <h3>มุมแย้ง (Alternate Angles)</h3>
+                            </div>
+                            <p>มีขนาด<strong>เท่ากัน</strong>เสมอ</p>
+                        </div>
+                        <div class="theory-item">
+                            <div class="theory-title">
+                                <span class="theory-badge badge-f">F</span>
+                                <h3>มุมสมนัย (Corresponding)</h3>
+                            </div>
+                            <p>มีขนาด<strong>เท่ากัน</strong>เสมอ</p>
+                        </div>
+                        <div class="theory-item">
+                            <div class="theory-title">
+                                <span class="theory-badge badge-c">C</span>
+                                <h3>มุมภายในบนข้างเดียวกัน</h3>
+                            </div>
+                            <p>รวมกันได้ <strong>180 องศา</strong> เสมอ</p>
+                        </div>
+                        <div class="theory-item">
+                            <div class="theory-title">
+                                <span class="theory-badge badge-x">X</span>
+                                <h3>มุมตรงข้าม (Opposite)</h3>
+                            </div>
+                            <p>มีขนาด<strong>เท่ากัน</strong>เสมอ</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center/Right Column: Main Practice Console -->
+            <section class="console-panel">
+                <!-- Question Viewer Card -->
+                <div class="card question-card">
+                    <div class="question-title-bar">
+                        <span class="q-number-badge" id="active-q-title">โจทย์ข้อที่ 1</span>
+                        <span class="q-status-badge info-badge" id="q-status-text">กำลังทำ</span>
+                    </div>
+
+                    <div class="question-workspace">
+                        <!-- Image Area -->
+                        <div class="image-area">
+                            <div class="image-container">
+                                <img id="question-image" src="images/q1.png" alt="Geometry Problem Image">
+                            </div>
+                        </div>
+
+                        <!-- Answer Inputs Area -->
+                        <div class="answer-area">
+                            <div class="answer-header">
+                                <h3><i class="fa-solid fa-pen-ruler"></i> เติมคำตอบให้ถูกต้อง</h3>
+                                <p>สังเกตความสัมพันธ์ของเส้นขนานแล้วคำนวณหาค่ามุม (ตอบเฉพาะตัวเลขเป็นองศา)</p>
+                            </div>
+                            
+                            <form id="answers-form" class="inputs-grid" autocomplete="off" onsubmit="event.preventDefault();">
+                                <!-- Generated Dynamically by JS -->
+                            </form>
+
+                            <div class="action-buttons">
+                                <button type="button" id="btn-reset-inputs" class="btn btn-secondary">
+                                    <i class="fa-solid fa-eraser"></i> ล้างค่า
+                                </button>
+                                <button type="button" id="btn-show-hint" class="btn btn-info">
+                                    <i class="fa-regular fa-lightbulb"></i> ดูคำใบ้
+                                </button>
+                            </div>
+
+                            <!-- Next Question Prominent Button (shown when solved) -->
+                            <div class="solved-action-area hidden" id="solved-action-area">
+                                <button type="button" id="btn-next-solve" class="btn btn-next-solve">
+                                    ทำข้อถัดไป <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                            <!-- Hint Display -->
+                            <div id="hint-box" class="hint-box hidden">
+                                <div class="hint-header">
+                                    <i class="fa-solid fa-circle-info"></i> คำใบ้ประกอบการคิด
+                                </div>
+                                <p id="hint-content"></p>
+                            </div>
+
+                            <!-- Question Navigation Buttons -->
+                            <div class="navigation-buttons">
+                                <button type="button" id="btn-prev-q" class="btn btn-secondary flex-1">
+                                    <i class="fa-solid fa-chevron-left"></i> ข้อก่อนหน้า
+                                </button>
+                                <button type="button" id="btn-next-q" class="btn btn-primary flex-1">
+                                    ข้อถัดไป <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explanation/Solution Card (Unlocked when correct) -->
+                <div class="card solution-card locked" id="solution-card">
+                    <div class="solution-overlay" id="solution-overlay">
+                        <div class="overlay-content">
+                            <i class="fa-solid fa-lock lock-icon"></i>
+                            <h3>เนื้อหาถูกล็อค</h3>
+                            <p>ตอบคำถามข้อนี้ให้ถูกต้องเพื่อปลดล็อคแนวคิดและเฉลยละเอียดแบบเป็นขั้นตอน</p>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chalkboard-user text-green"></i> เฉลยแนวคิดทีละขั้นตอน (Step-by-step Solution)</h2>
+                    </div>
+                    <div class="solution-body" id="solution-text">
+                        <!-- Dynamic solution text goes here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- Welcome Screen / Nickname Input -->
+    <div class="overlay-screen" id="welcome-screen">
+        <div class="overlay-glow-1"></div>
+        <div class="overlay-glow-2"></div>
+        <div class="welcome-card card">
+            <div class="welcome-brand">
+                <div class="brand-icon logo-glow">
+                    <i class="fa-solid fa-shapes"></i>
+                </div>
+                <h2>GEOMETRY INTERACTIVE</h2>
+                <p>บทเรียนเรื่องเส้นขนานและมุม (Parallel Lines & Angles)</p>
+            </div>
+            <div class="welcome-form">
+                <label for="student-nickname">ระบุชื่อเล่นเพื่อเริ่มทำแบบฝึกหัด:</label>
+                <div class="nickname-input-wrapper">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <input type="text" id="student-nickname" placeholder="ระบุชื่อเล่นของคุณ..." maxlength="15" autocomplete="off">
+                </div>
+                <button type="button" id="btn-start-quiz" class="btn btn-primary btn-start-quiz">
+                    เริ่มทำแบบฝึกหัด <i class="fa-solid fa-circle-play"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Screen / Final Score -->
+    <div class="overlay-screen hidden" id="summary-screen">
+        <div class="overlay-glow-1"></div>
+        <div class="overlay-glow-2"></div>
+        <div class="summary-card card">
+            <div class="trophy-wrapper grand-trophy">
+                <i class="fa-solid fa-crown crown-icon"></i>
+                <i class="fa-solid fa-medal medal-icon"></i>
+            </div>
+            <h2>เก่งมาก! ทำสำเร็จแล้ว</h2>
+            <p class="congrats-text">ยินดีด้วย น้อง <strong id="summary-nickname" class="text-green">-</strong></p>
+            
+            <div class="score-display-box">
+                <span class="score-val" id="summary-score">39 / 39</span>
+                <span class="score-lbl">คะแนนสะสมทั้งหมด</span>
+            </div>
+            
+            <p class="summary-desc">น้องทำแบบฝึกหัดเรื่องเส้นขนานครบถ้วนและตอบคำตอบทุกมุมได้ถูกต้องแล้ว!</p>
+            
+            <button type="button" id="btn-restart-summary" class="btn btn-restart-summary">
+                เริ่มทำใหม่อีกครั้ง <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
